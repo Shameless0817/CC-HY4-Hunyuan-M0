@@ -2,6 +2,8 @@
 
 在 Linux x86-64 上，用自己的 Claude Code 和可用的 HY4 接口，从三份起始文件开始，实现 Hunyuan-0.5B-Instruct 的 CPU/FP32 软件参考。你可以直接运行随包的 Python 评分器并把失败报告交给同一个模型。参与者只需要这一种 AI。M0 全程使用 CPU，FPGA 吞吐、时钟和首 token 延迟留到后续上板测量。
 
+[本次普通用户实测记录](TRIAL.md) · [下载任务 ZIP](https://github.com/Shameless0817/CC-HY4-Hunyuan-M0/releases/tag/m0-task-v1)
+
 ## 准备
 
 - 安装 Git、Python 3、bubblewrap（命令名 `bwrap`），并确认系统允许创建用户命名空间。使用支持 `--bare` 和 `--restricted` 的 Claude Code 原生可执行文件，本次使用 2.1.335。若 `claude` 不在 PATH，可用 `CLAUDE_BIN` 指定绝对路径。
