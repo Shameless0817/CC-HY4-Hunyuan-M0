@@ -1,0 +1,48 @@
+{
+  "schema": "m0_thresholds/v1",
+  "_freeze_note": "FROZEN at authoring time, BEFORE any candidate output or consistency artifact was read in this checkout. This is the verify role; the implementation/reference artifacts are produced in a separate checkout and do not exist here yet. Thresholds are justified from numeric-format unit roundoff, not from observed data. See results/thresholds_freeze.md.",
+  "max_context": 512,
+  "max_context_source": "project brief: delivered system supports input+generation total = 512 positions (config.json max_position_embeddings=262144 is the model capability, NOT the delivered system limit)",
+  "vocab_size": 120818,
+  "eos_token_id": 120020,
+  "bos_token_id": 120000,
+  "pad_token_id": 120002,
+  "require_top1_exact": true,
+  "require_top1_exact_rationale": "greedy argmax is a discontinuous function; a single flipped top-1 changes the emitted token. Equivalence of the full-prefix recompute and the incremental KV path is only meaningful if greedy selections are bit-identical, so top-1 agreement is a hard equality gate, not a numeric tolerance.",
+  "reporting_tolerance": {
+    "abs": 1e-9,
+    "rel": 1e-6,
+    "rationale": "self-reported scalars in an artifact (max_abs/rel_l2/cosine) must match the value the checker recomputes from the raw paired vectors. A larger gap means the artifact's summary is stale, mislabelled or tampered; the checker rejects it rather than trusting the scalar."
+  },
+  "numeric": {
+    "float32": {
+      "max_abs": 2e-4,
+      "rel_l2": 1e-5,
+      "cosine_min": 0.99999,
+      "unit_roundoff": 1.19e-7,
+      "rationale": "incremental-vs-full recompute of the SAME fp32 math differs only by summation order. A dot product of ~1024 terms accumulates roundoff ~N*u ~ 1e-4 for O(1) activations, so 2e-4 is a safe bound; rel_l2 1e-5 and cosine>=0.99999 tighten it. Any larger deviation indicates a genuine implementation error (wrong mask, wrong KV index, dropped layer)."
+    },
+    "bfloat16": {
+      "max_abs": 0.08,
+      "rel_l2": 2e-2,
+      "cosine_min": 0.999,
+      "unit_roundoff": 7.8e-3,
+      "rationale": "bf16 unit roundoff ~7.8e-3; bf16 activations drift a few e-2. Bounds are looser than fp32 but still far below the scale at which greedy top-1 flips, which is separately gated by require_top1_exact."
+    },
+    "float16": {
+      "max_abs": 0.02,
+      "rel_l2": 5e-3,
+      "cosine_min": 0.9995,
+      "unit_roundoff": 9.8e-4,
+      "rationale": "fp16 unit roundoff ~9.8e-4; tighter than bf16."
+    }
+  },
+  "comparison_kind_gate": {
+    "incremental_vs_full": "numeric thresholds apply; top-1 exact required; this is the C2 implementation-error comparison (same numeric format, software two paths).",
+    "software_vs_hardware": "numeric thresholds apply with a 2x relaxation on max_abs/rel_l2 (board has its own rounding), top-1 exact required; C2 comparison for M1 board single-layer.",
+    "official_vs_quant": "quality comparison C1; numeric thresholds are NOT used as a hard gate here; instead require_top1_exact is reported and a top1_agreement_min (below) applies.",
+    "top1_agreement_min": 1.0
+  },
+  "required_boundary_positions": [0, 1, 127, 255, 511],
+  "required_boundary_positions_rationale": "M1 single-layer board check samples positions 0,1,127,255,511; M0 prepares these boundary positions in the length tests. For incremental_vs_full over a prefix shorter than 512, only positions that exist are required."
+}

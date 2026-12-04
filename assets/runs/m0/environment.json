@@ -1,0 +1,19 @@
+{
+  "environment": {
+    "file_sha256": {
+      "model/.gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "model/LICENSE": "a82a277ebb5d9d0246751b0b042b141a22930a637c2685fec72fb08db445be47",
+      "model/LICENSE.txt": "0d666200251ceb38448241425d0d7d5d9ccf2f330d5385b8104a2ba98ad748e8",
+      "model/Notice.txt": "5bd0ed5540235c50f6498c160a708d1598a92445b6122a48365fb0f2b1709c1b",
+      "model/README.md": "4ae2f3b93b5dca33cccbae69143431a97a9da1ff411a06a040147a557fcb48ff",
+      "model/README_CN.md": "50d3944979de636236e233347cda71f13145785e64ee320c3bc18ea512879459",
+      "model/config.json": "b68c730d4ec7a7ba4592d85a635432f0a29f9bb510f5e5d0003936e0e16b5b3b",
+      "model/generation_config.json": "18412541e00d1012d8d3878d2787e49a5d6e5b0997cb49c3d6111ce75b2d8f08",
+      "model/model.safetensors": "a754f42f019f47a8da96c34552b56b5482c1a6a2c29efcdaf9fecdcaeb2401d2",
+      "model/requirements.txt": "8062702f1c5a702d49f9d3ec138bf5b8062ace2724b4f167d6d9fbe596db203f",
+      "model/special_tokens_map.json": "eb0954f10121cee77ba00c41d4b2715880c81a3356c98bb513045dc9fb556c22",
+      "model/tokenizer.json": "74186d78208d63b25f33f91b9daac2900f29ae678a198b131c889e87710870e4",
+      "model/tokenizer_config.json": "76b090953b653848a05902c7b536e9b0fb477884cdaeb90625d5bff91d5f510f"
+    }
+  }
+}
