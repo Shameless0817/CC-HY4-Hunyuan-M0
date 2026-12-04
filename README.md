@@ -55,7 +55,7 @@ python3 start.py run "$TRIAL" --model "$MODEL" --runtime "$RUNTIME" \
   --focused --request stages/full.txt --timeout 3600
 ```
 
-`--focused` 使用较短的系统指令，为单个模型请求设置 20 分钟超时，保留真实的 Claude Code 工具权限。可以用 `--request` 继续传入自己的下一项委托。原有 M0 评分标准适用于所有候选提交。这个恢复方式曾让 HY4 在收到 HTTP 502 后仍完成并提交了权重读取模块。
+`--focused` 使用较短的系统指令，为单个模型请求设置 20 分钟超时，保留真实的 Claude Code 工具权限。之后可按顺序传入 `stages/incremental.txt`（持久 KV 缓存）、`stages/interfaces.txt`（两个外部 CLI）和 `stages/report.txt`（验收文档）。每条指令沿用同一 Git 工作树。两个入口都提交后即可运行独立评分器，把自己的 `score.json` 传给 HY4 写报告。原有 M0 评分标准适用于所有候选提交。这个恢复方式曾让 HY4 在收到 HTTP 502 后仍完成并提交了权重读取模块。
 
 ## 如果验收失败
 

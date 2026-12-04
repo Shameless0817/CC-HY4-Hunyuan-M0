@@ -1,0 +1,109 @@
+[
+  {
+    "attempt": 1,
+    "start": "2026-12-04T14:10:13+00:00",
+    "end": "2026-12-04T14:28:27+00:00",
+    "exit": -15,
+    "before": "7f3c65345422b284a6424407785d9bb17d35b8aa",
+    "after": "7f3c65345422b284a6424407785d9bb17d35b8aa",
+    "tools": {
+      "Bash": 15,
+      "Read": 6
+    },
+    "api_retries": {
+      "unknown": 2
+    },
+    "prompt_sha256": "a000e22669ec1521a739d6f45c8a199d4909deb43e5d99a375bdddd7c5496204"
+  },
+  {
+    "attempt": 2,
+    "start": "2026-12-04T14:28:44+00:00",
+    "end": "2026-12-04T14:40:43+00:00",
+    "exit": -15,
+    "before": "7f3c65345422b284a6424407785d9bb17d35b8aa",
+    "after": "7f3c65345422b284a6424407785d9bb17d35b8aa",
+    "tools": {
+      "Bash": 5
+    },
+    "api_retries": {
+      "unknown": 1
+    },
+    "prompt_sha256": "f1d52f0433c03eaa463e904da9154a74c0014b7dff068b25390ce7422c068f51"
+  },
+  {
+    "attempt": 3,
+    "start": "2026-12-04T14:41:01+00:00",
+    "end": "2026-12-04T15:01:01+00:00",
+    "exit": 124,
+    "before": "7f3c65345422b284a6424407785d9bb17d35b8aa",
+    "after": "b5fe991678f5a609d81356a72ff4573affc11870",
+    "tools": {
+      "Bash": 9,
+      "Edit": 1
+    },
+    "api_retries": {
+      "502": 2
+    },
+    "prompt_sha256": "a6ea986ebb95cd5c2ab69dbc9fc234d385bdda4911a74f2998e3057f57a6e73a"
+  },
+  {
+    "attempt": 4,
+    "start": "2026-12-04T15:01:30+00:00",
+    "end": "2026-12-04T16:01:30+00:00",
+    "exit": 124,
+    "before": "b5fe991678f5a609d81356a72ff4573affc11870",
+    "after": "f3acf4dd66210e32e9b453bba0b760660ad2c975",
+    "tools": {
+      "Bash": 15
+    },
+    "api_retries": {
+      "unknown": 4,
+      "502": 2
+    },
+    "prompt_sha256": "25e7a0217fc3dca2d2decfe258ac4c71981975d02fc61707cce1a2c0b0cfe8c3"
+  },
+  {
+    "attempt": 5,
+    "start": "2026-12-04T16:01:39+00:00",
+    "end": "2026-12-04T17:01:39+00:00",
+    "exit": 124,
+    "before": "f3acf4dd66210e32e9b453bba0b760660ad2c975",
+    "after": "f8a11b17e8439c61a7738405aa4b91e528d98799",
+    "tools": {
+      "Bash": 30,
+      "Edit": 8
+    },
+    "api_retries": {
+      "unknown": 4
+    },
+    "prompt_sha256": "9274eb7a7f25db3d8e04abb25f8a29215f0f76c5c3becadad1cd69d4577babab"
+  },
+  {
+    "attempt": 6,
+    "start": "2026-12-04T17:01:39+00:00",
+    "end": "2026-12-04T17:40:42+00:00",
+    "exit": 0,
+    "before": "f8a11b17e8439c61a7738405aa4b91e528d98799",
+    "after": "5dbdfbfb7f37bec5dce15fe4138b0e1b0829fd92",
+    "tools": {
+      "Bash": 54,
+      "Edit": 7
+    },
+    "api_retries": {},
+    "prompt_sha256": "556ebc69e682adf189c2193ef4491114c60b5cdafd79af46379b4eff3b23b226"
+  },
+  {
+    "attempt": 7,
+    "start": "2026-12-04T17:47:49+00:00",
+    "end": "2026-12-04T17:55:15+00:00",
+    "exit": 0,
+    "before": "5dbdfbfb7f37bec5dce15fe4138b0e1b0829fd92",
+    "after": "713999ad453ec26eda59835d606a50ab1047f612",
+    "tools": {
+      "Bash": 26,
+      "Edit": 4
+    },
+    "api_retries": {},
+    "prompt_sha256": "cc325a435dff60318ea2729eb8fdaea30e6f53956cfebaa40b5b1f6a49a014c5"
+  }
+]

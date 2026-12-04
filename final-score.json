@@ -1,0 +1,94 @@
+{
+  "candidate": "713999ad453ec26eda59835d606a50ab1047f612",
+  "checker": "8e41565ea2b6fdaa9be09a1171115fbcfc4810f7",
+  "started": "2026-12-04T17:55:15.489438+00:00",
+  "ended": "2026-12-04T18:01:02.269568+00:00",
+  "numeric_and_FULL": "passed",
+  "exits": {
+    "all12": 0,
+    "eight": 0,
+    "natural": 0,
+    "public": 0,
+    "FULL": 0,
+    "numeric": 0
+  },
+  "FULL": "passed",
+  "six_steps": {
+    "input_template_public": 0,
+    "input_template_cn_en_holdout": 0,
+    "output_array": 0,
+    "kv_full_prefix_consistency": 0,
+    "real_model_scope": 0,
+    "mutation_selftest": 0
+  },
+  "selftests": 40,
+  "matched_12_generation_outputs": true,
+  "numerics": {
+    "public": {
+      "passed": true,
+      "positions": 512,
+      "top1_agree": 512,
+      "first_bad_top1": [],
+      "worst": {
+        "full_vs_HF": [
+          4.9591064453125e-05,
+          3.013479375322395e-06,
+          0.9999999999959647
+        ],
+        "incremental_vs_HF": [
+          8.20159912109375e-05,
+          5.070124809422406e-06,
+          0.9999999999901807
+        ],
+        "full_vs_incremental": [
+          0.0001049041748046875,
+          6.345090775718314e-06,
+          0.9999999999851195
+        ]
+      },
+      "first_bad_rows": [],
+      "pairs_against_HF": 73,
+      "first_bad_pairs": []
+    },
+    "natural": {
+      "passed": true,
+      "positions": 512,
+      "top1_agree": 512,
+      "first_bad_top1": [],
+      "worst": {
+        "full_vs_HF": [
+          4.291534423828125e-05,
+          4.121406610542964e-06,
+          0.9999999999915374
+        ],
+        "incremental_vs_HF": [
+          6.154179573059082e-05,
+          5.18585554135198e-06,
+          0.9999999999867067
+        ],
+        "full_vs_incremental": [
+          4.2885541915893555e-05,
+          3.640069405936569e-06,
+          0.9999999999933973
+        ]
+      },
+      "first_bad_rows": [],
+      "pairs_against_HF": 73,
+      "first_bad_pairs": []
+    },
+    "generation8": {
+      "passed": true,
+      "matched": {
+        "short-CN": true,
+        "short-EN": true,
+        "long-CN": true,
+        "long-EN": true,
+        "new-CN": true,
+        "new-EN": true,
+        "boundary-511": true,
+        "boundary-512": true
+      }
+    }
+  },
+  "board_performance": "unmeasured"
+}
