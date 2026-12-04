@@ -2,7 +2,7 @@
 
 在 Linux x86-64 上，用自己的 Claude Code 和可用的 HY4 接口，从三份起始文件开始，实现 Hunyuan-0.5B-Instruct 的 CPU/FP32 软件参考。你可以直接运行随包的 Python 评分器并把失败报告交给同一个模型。参与者只需要这一种 AI。M0 全程使用 CPU，FPGA 吞吐、时钟和首 token 延迟留到后续上板测量。
 
-[本次普通用户实测记录](TRIAL.md) · [下载任务 ZIP](https://github.com/Shameless0817/CC-HY4-Hunyuan-M0/releases/tag/m0-task-v1)
+[本次普通用户实测记录](TRIAL.md) · [下载任务 ZIP](https://github.com/Shameless0817/CC-HY4-Hunyuan-M0/releases/latest)
 
 ## 准备
 
@@ -42,6 +42,20 @@ cat "$TRIAL/scores/attempt-1/score.json"
 ```
 
 `task/START.txt` 是实际的一次性用户指令，`task/M0.md` 给出了完整接口。每次会话自动保存到 `run/attempt-*`，包括真实输入、会话起止时间、工具调用和前后提交号。CC 成功退出后，请继续运行独立验收。评分认 Git 提交。超时且只有未提交文件时，可重新运行同一任务，让 HY4 接续自己的工作。原始会话日志仅供自己核对，分享时可使用提示词及摘要。
+
+## 会话在写入前反复重试
+
+先用 `git -C "$TRIAL/work" status --short` 和 `git -C "$TRIAL/work" log -1` 检查是否留下工作。若整轮请求反复出现 `api_retry`，可在同一试验目录里每次只委托一个子任务。等待前一个写入会话结束后再启动下一个。每个会话收到的确切用户指令仍会留档。
+
+```bash
+python3 start.py run "$TRIAL" --model "$MODEL" --runtime "$RUNTIME" \
+  --focused --request stages/weights.txt --timeout 3600
+git -C "$TRIAL/work" log -1 --oneline
+python3 start.py run "$TRIAL" --model "$MODEL" --runtime "$RUNTIME" \
+  --focused --request stages/full.txt --timeout 3600
+```
+
+`--focused` 使用较短的系统指令，为单个模型请求设置 20 分钟超时，保留真实的 Claude Code 工具权限。可以用 `--request` 继续传入自己的下一项委托。原有 M0 评分标准适用于所有候选提交。这个恢复方式曾让 HY4 在收到 HTTP 502 后仍完成并提交了权重读取模块。
 
 ## 如果验收失败
 

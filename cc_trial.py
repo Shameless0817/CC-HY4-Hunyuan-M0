@@ -30,6 +30,7 @@ def main():
         ap.add_argument("--"+key,type=Path,required=True)
     ap.add_argument("--task",type=Path)
     ap.add_argument("--smoke",action="store_true")
+    ap.add_argument("--focused",action="store_true",help="Use a short system prompt for one bounded project task")
     ap.add_argument("--timeout",type=int,default=2400)
     a=ap.parse_args()
     work=a.work.resolve();out=a.out.resolve()
@@ -48,7 +49,11 @@ def main():
     names=["Bash"] if a.smoke else ["Read","Write","Edit","Bash","Glob","Grep"]
     cmd+=["/agent/claude","-p","--bare","--restricted","--model","hy4","--tools",",".join(names),"--allowedTools",*names,"--permission-mode","dontAsk","--no-session-persistence","--strict-mcp-config","--mcp-config",'{"mcpServers":{}}',"--verbose","--output-format","stream-json"]
     if a.smoke:cmd+=["--system-prompt","Run the requested Bash command once and report its output concisely."]
+    elif a.focused:
+        cmd+=["--system-prompt","You are Claude Code in a Linux project. Execute this one small user task with the available tools. Make the smallest working change, run the requested check, commit in /work, and finish. Use short tool calls and concise replies."]
     env=dict(HOME="/home/worker",PATH="/opt/runtime/bin:/usr/local/bin:/usr/bin:/bin",LANG="C.UTF-8",GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL="/dev/null",GIT_CEILING_DIRECTORIES="/work",CLAUDE_CONFIG_DIR="/home/worker/cc",ANTHROPIC_BASE_URL=base,ANTHROPIC_API_KEY=key,ANTHROPIC_MODEL="hy4",CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",ENABLE_TOOL_SEARCH="false",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",HF_HUB_DISABLE_PROGRESS_BARS="1",OMP_NUM_THREADS="2",OPENBLAS_NUM_THREADS="2")
+    if a.focused:
+        env.update(API_TIMEOUT_MS="1200000", API_FORCE_IDLE_TIMEOUT="0", CLAUDE_STREAM_IDLE_TIMEOUT_MS="900000", CLAUDE_BYTE_STREAM_IDLE_TIMEOUT_MS="900000", CLAUDE_CODE_MAX_OUTPUT_TOKENS="6144")
     def head():
         p=subprocess.run(["git","-C",str(work),"rev-parse","--verify","HEAD"],text=True,capture_output=True)
         return p.stdout.strip() or None

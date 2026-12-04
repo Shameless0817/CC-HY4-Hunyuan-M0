@@ -20,7 +20,10 @@ def main():
     p.add_argument("dir",type=lambda x:Path(x).resolve())
     p.add_argument("--archive",type=lambda x:Path(x).resolve(),help="Optional local historical Git repository")
     p.add_argument("--model",type=Path);p.add_argument("--runtime",type=Path)
-    p.add_argument("--feedback",type=Path)
+    inputs=p.add_mutually_exclusive_group()
+    inputs.add_argument("--feedback",type=Path)
+    inputs.add_argument("--request",type=Path,help="Use a participant-written task prompt in this session")
+    p.add_argument("--focused",action="store_true",help="Use a short system prompt for a single subtask")
     p.add_argument("--timeout",type=int,default=3600)
     a=p.parse_args();root=a.dir;work=root/"work"
     if a.operation=="init":
@@ -51,9 +54,11 @@ def main():
         return 0 if ok else 1
     runs=root/"run";runs.mkdir(exist_ok=True)
     out=runs/("attempt-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
-    prompt=HERE/"task/START.txt"
+    prompt=a.request or HERE/"task/START.txt"
     if a.feedback:
         prompt=runs/(out.name+"-request.md")
         prompt.write_text("继续 /task/M0.md。运行用户提供的冻结验收器后得到以下结果；请修复实现、自测并提交。\n\n"+a.feedback.read_text(encoding="utf-8"),encoding="utf-8")
-    return cli(a,work,out,prompt,["--task",str(HERE/"task"),"--timeout",str(a.timeout)])
+    extra=["--task",str(HERE/"task"),"--timeout",str(a.timeout)]
+    if a.focused:extra.append("--focused")
+    return cli(a,work,out,prompt,extra)
 if __name__=="__main__":sys.exit(main())
